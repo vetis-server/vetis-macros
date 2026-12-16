@@ -135,7 +135,7 @@ pub(crate) fn expand_http(args: HttpArgs) -> TokenStream {
     let interface = match args.interface {
         Some(interface) => quote! { #interface.into() },
         None => {
-            quote! { std::net::Ipv4Addr::UNSPECIFIED.into() }
+            quote! { std::net::Ipv4Addr::UNSPECIFIED }
         }
     };
 
@@ -162,39 +162,35 @@ pub(crate) fn expand_http(args: HttpArgs) -> TokenStream {
             };
 
             use #from_crate::{
-                hook::{HandlerHook},
+                hook::{HandlerHookConfig},
                 host::Host,
                 rt::Vetis,
             };
 
             let server_config = ServerConfig::builder()
                 #workers
-                #logger_queue_size
                 #log
-                .build()?;
+                .build()
+                .unwrap();
+
+            let root_path = HandlerHookConfig::builder()
+                .handler(#handler)
+                .build()?;            
 
             let mut host_config = HostConfig::builder()
                 .hostname(#hostname)
                 #root_directory
-                .protos(#protos)
                 .allow_unsafe_connections(#allow_unsafe_conn)
                 #tls
-                .bind_addresses(&[
-                    (#interface, #port)
-                ])
+                .add_hook(root_path)
+                .add_bind_address(#interface, #port)
                 .build()?;
 
-            let mut host = Host::new(host_config).await?;
-
-            let root_path = HandlerHook::builder()
-                .handler(Box::new(#handler))
-                .build()?;
-
-            host.add_hook(root_path);
+            *host_config.protos_mut() = #protos.to_vec();
 
             let vetis = Vetis::builder()
                 .config(server_config)
-                .add_host(host).await?
+                .add_host(host_config)
                 .build();
 
             Ok::<Vetis, VetisError>(vetis)
