@@ -53,7 +53,7 @@ async fn http_expands_with_requirements() -> Result<(), vetis::errors::VetisErro
         from_crate => vetis_tokio,
         handler => handler,
         port => 8080,
-        protos => &[Version::HTTP_11]
+        protos => [Version::HTTP_11]
     }
     .await?;
 

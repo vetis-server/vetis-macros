@@ -27,10 +27,10 @@ quote = { version = "1.0.47" }
 syn = { version = "3.0.10" }
 
 [dev-dependencies]
-caramelo = "0.1.5"
+caramelo = "0.1.7"
 compact_str = { version = "0.10.0" }
-http = "1.5.0"
-tokio = { version = "1.54.1", features = ["macros"] }
-trybuild = "1.0.121"
-vetis = { path = "../vetis/vetis" }
-vetis-tokio = { path = "../vetis-tokio" }
+http = "1.6.0"
+tokio = { version = "1.54.2", features = ["macros"] }
+trybuild = "1.0.128"
+vetis = { version = "0.1.7" }
+vetis-tokio = { version = "0.1.2" }
