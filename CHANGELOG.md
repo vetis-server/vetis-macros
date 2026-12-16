@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/vetis-server/vetis-macros/compare/v0.1.3...v0.1.4) - 2026-12-16
+
+### Other
+
+- release v0.1.3
+
 ## [0.1.3](https://github.com/vetis-server/vetis-macros/compare/v0.1.3-beta.6...v0.1.3) - 2026-12-16
 
 ### Other

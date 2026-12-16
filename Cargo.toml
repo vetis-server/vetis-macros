@@ -1,6 +1,6 @@
 [package]
 name = "vetis-macros"
-version = "0.1.3"
+version = "0.1.4"
 authors = ["Rogerio Araújo <rogerio.araujo@gmail.com>"]
 edition = "2024"
 repository = "https://github.com/vetis-server/vetis"
