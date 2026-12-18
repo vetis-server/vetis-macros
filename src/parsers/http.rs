@@ -10,7 +10,6 @@ pub(crate) struct HttpArgs {
     pub(crate) hostname: Option<Expr>,
     pub(crate) root_directory: Option<Expr>,
     pub(crate) workers: Option<LitInt>,
-    pub(crate) logger_queue_size: Option<LitInt>,
     pub(crate) log: Option<Expr>,
     pub(crate) port: Option<Expr>,
     pub(crate) interface: Option<Expr>,
@@ -26,7 +25,6 @@ impl Parse for HttpArgs {
         let mut hostname = None;
         let mut root_directory = None;
         let mut workers = None;
-        let mut logger_queue_size = None;
         let mut log = None;
         let mut port = None;
         let mut interface = None;
@@ -75,13 +73,6 @@ impl Parse for HttpArgs {
                     }
                     let expr: Expr = input.parse()?;
                     root_directory = Some(expr);
-                }
-                "logger_queue_size" => {
-                    if logger_queue_size.is_some() {
-                        return Err(input.error("Duplicate 'logger_queue_size' key"));
-                    }
-                    let expr: LitInt = input.parse()?;
-                    logger_queue_size = Some(expr);
                 }
                 "workers" => {
                     if workers.is_some() {
@@ -140,7 +131,6 @@ impl Parse for HttpArgs {
             hostname,
             root_directory,
             workers,
-            logger_queue_size,
             log,
             port,
             interface,
