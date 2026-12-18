@@ -110,11 +110,6 @@ pub(crate) fn expand_http(args: HttpArgs) -> TokenStream {
         None => TokenStream::new(),
     };
 
-    let logger_queue_size = match args.logger_queue_size {
-        Some(logger_queue_size) => quote! { .tls(#logger_queue_size) },
-        None => TokenStream::new(),
-    };
-
     let log = match args.log {
         Some(log) => quote! { .log(#log) },
         None => TokenStream::new(),
@@ -175,7 +170,7 @@ pub(crate) fn expand_http(args: HttpArgs) -> TokenStream {
 
             let root_path = HandlerHookConfig::builder()
                 .handler(#handler)
-                .build()?;            
+                .build()?;
 
             let mut host_config = HostConfig::builder()
                 .hostname(#hostname)
