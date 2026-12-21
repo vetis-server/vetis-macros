@@ -1,5 +1,5 @@
 use syn::{
-    Expr, Ident, LitInt, Result, Token,
+    Expr, Ident, Result, Token,
     parse::{Parse, ParseStream},
 };
 
@@ -9,7 +9,6 @@ pub(crate) struct HttpArgs {
     pub(crate) from_crate: Option<Ident>,
     pub(crate) hostname: Option<Expr>,
     pub(crate) root_directory: Option<Expr>,
-    pub(crate) workers: Option<LitInt>,
     pub(crate) log: Option<Expr>,
     pub(crate) port: Option<Expr>,
     pub(crate) interface: Option<Expr>,
@@ -24,7 +23,6 @@ impl Parse for HttpArgs {
         let mut from_crate = None;
         let mut hostname = None;
         let mut root_directory = None;
-        let mut workers = None;
         let mut log = None;
         let mut port = None;
         let mut interface = None;
@@ -73,13 +71,6 @@ impl Parse for HttpArgs {
                     }
                     let expr: Expr = input.parse()?;
                     root_directory = Some(expr);
-                }
-                "workers" => {
-                    if workers.is_some() {
-                        return Err(input.error("Duplicate 'workers' key"));
-                    }
-                    let expr: LitInt = input.parse()?;
-                    workers = Some(expr);
                 }
                 "log" => {
                     if log.is_some() {
@@ -130,7 +121,6 @@ impl Parse for HttpArgs {
             from_crate,
             hostname,
             root_directory,
-            workers,
             log,
             port,
             interface,

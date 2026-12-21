@@ -105,11 +105,6 @@ pub(crate) fn expand_http(args: HttpArgs) -> TokenStream {
         None => TokenStream::new(),
     };
 
-    let workers = match args.workers {
-        Some(workers) => quote! { .workers(#workers) },
-        None => TokenStream::new(),
-    };
-
     let log = match args.log {
         Some(log) => quote! { .log(#log) },
         None => TokenStream::new(),
@@ -163,10 +158,8 @@ pub(crate) fn expand_http(args: HttpArgs) -> TokenStream {
             };
 
             let server_config = ServerConfig::builder()
-                #workers
                 #log
-                .build()
-                .unwrap();
+                .build();
 
             let root_path = HandlerHookConfig::builder()
                 .handler(#handler)
