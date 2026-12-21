@@ -1904,7 +1904,7 @@ dependencies = [
 
 [[package]]
 name = "vetis-macros"
-version = "0.1.4-dev.1"
+version = "0.1.4-dev.2"
 dependencies = [
  "caramelo",
  "compact_str",
